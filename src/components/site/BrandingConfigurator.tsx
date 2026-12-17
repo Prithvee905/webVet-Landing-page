@@ -78,6 +78,7 @@ export default function BrandingConfigurator() {
   return (
     <Section
       id="customization"
+      desktopOnly
       eyebrow="White-label customization"
       title="Your name on every document"
       intro="Change the fields to see how a VetOS-powered solution can carry your clinic's identity. The clinic name here is fictional."

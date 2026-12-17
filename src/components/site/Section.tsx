@@ -8,11 +8,13 @@ interface SectionProps {
   intro?: React.ReactNode;
   children: React.ReactNode;
   tone?: "base" | "alt";
+  /** Hidden on phones to keep the page short; still present for desktop and search engines. */
+  desktopOnly?: boolean;
 }
 
-export default function Section({ id, eyebrow, title, intro, children, tone = "base" }: SectionProps) {
+export default function Section({ id, eyebrow, title, intro, children, tone = "base", desktopOnly }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className={`relative scroll-mt-16 overflow-hidden py-11 sm:py-28 ${tone === "alt" ? "bg-alt" : ""}`}>
+    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className={`relative scroll-mt-16 overflow-hidden py-11 sm:py-28 ${desktopOnly ? "max-sm:hidden " : ""}${tone === "alt" ? "bg-alt" : ""}`}>
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mx-auto mb-7 max-w-3xl sm:mb-12 text-center">

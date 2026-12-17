@@ -22,7 +22,7 @@ export default function Footer() {
           <ul className="space-y-2">
             <li><Link className={link} href="/#product">Product tour</Link></li>
             <li><Link className={link} href="/#features">Features</Link></li>
-            <li><Link className={link} href="/#customization">Customization</Link></li>
+            <li className="max-sm:hidden"><Link className={link} href="/#customization">Customization</Link></li>
             <li><Link className={link} href="/#pricing">Pricing</Link></li>
           </ul>
         </nav>

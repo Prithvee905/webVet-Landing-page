@@ -8,8 +8,8 @@ import { useBooking } from "./Booking";
 
 export const navLinks = [
   { label: "Product", href: "/#product" },
-  { label: "Customization", href: "/#customization" },
-  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Customization", href: "/#customization", desktopOnly: true },
+  { label: "How It Works", href: "/#how-it-works", desktopOnly: true },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
 ];
@@ -88,7 +88,7 @@ export default function Header() {
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line px-4 pb-5 pt-2 lg:hidden">
           <ul>
             {navLinks.map((l) => (
-              <li key={l.href}>
+              <li key={l.href} className={"desktopOnly" in l ? "max-sm:hidden" : ""}>
                 <a href={l.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3 text-base text-fg hover:bg-hover">{l.label}</a>
               </li>
             ))}

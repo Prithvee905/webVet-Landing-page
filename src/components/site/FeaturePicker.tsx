@@ -32,6 +32,7 @@ export default function FeaturePicker() {
   return (
     <Section
       id="build"
+      desktopOnly
       eyebrow="Build your VetOS"
       title="Switch on what your clinic uses. Leave the rest out."
       intro="Pick the tools your team works with, and add anything we don't list. Your workspace shows only what you choose."

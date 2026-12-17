@@ -52,7 +52,7 @@ export default function Hero() {
           <button type="button" onClick={() => openBooking("clinic")} className="group inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-300">
             Book a Demo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
           </button>
-          <a href="#build" className="rounded-xl border border-line2 bg-page/60 px-6 py-3 text-sm font-semibold text-fg transition-colors hover:bg-hover">
+          <a href="#build" className="rounded-xl border border-line2 bg-page/60 px-6 py-3 max-sm:hidden text-sm font-semibold text-fg transition-colors hover:bg-hover">
             Build your VetOS
           </a>
         </div>

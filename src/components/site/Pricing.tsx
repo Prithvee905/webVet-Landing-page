@@ -26,6 +26,25 @@ const enterpriseIncludes = [
   "24/7 support",
 ];
 
+function Includes({ items }: { items: string[] }) {
+  const list = (
+    <ul className="space-y-1.5 text-sm text-soft sm:space-y-2.5">
+      {items.map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />{i}</li>)}
+    </ul>
+  );
+  return (
+    <div className="mt-4 flex-1 sm:mt-6">
+      <details className="group sm:hidden">
+        <summary className="cursor-pointer list-none text-sm font-medium text-brand marker:hidden [&::-webkit-details-marker]:hidden">
+          <span className="group-open:hidden">What&apos;s included +</span><span className="hidden group-open:inline">Hide details &minus;</span>
+        </summary>
+        <div className="mt-3">{list}</div>
+      </details>
+      <div className="hidden sm:block">{list}</div>
+    </div>
+  );
+}
+
 export default function Pricing() {
   const { openBooking } = useBooking();
   return (
@@ -42,9 +61,7 @@ export default function Pricing() {
           <p className="text-4xl font-semibold sm:text-5xl tracking-tight text-fg">{inr(pricing.clinic.from)}<span className="text-lg font-normal text-muted">/year</span></p>
           <p className="mt-1 text-sm text-muted">Approximately ₹{pricing.clinic.perDay}/day · 24/7 support</p>
           <p className="mt-3 text-sm text-soft sm:mt-4">For individual veterinary clinics. {pricing.clinic.trialDays}-day free trial.</p>
-          <ul className="mt-4 flex-1 space-y-1.5 sm:mt-6 sm:space-y-2.5 text-sm text-soft">
-            {clinicIncludes.map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />{i}</li>)}
-          </ul>
+          <Includes items={clinicIncludes} />
           <div className="mt-5 flex flex-col gap-2 sm:mt-8 sm:flex-row">
             <Link href="/trial" className="flex-1 rounded-xl bg-emerald-400 px-4 py-3 text-center text-sm font-semibold text-slate-950 hover:bg-emerald-300">Start Free Trial</Link>
             <button type="button" onClick={() => openBooking("clinic")} className="flex-1 rounded-xl border border-line2 px-4 py-3 text-sm font-semibold text-fg hover:bg-hover">Book a Demo</button>
@@ -57,9 +74,7 @@ export default function Pricing() {
           <p className="text-4xl font-semibold sm:text-5xl tracking-tight text-fg">{inr(pricing.enterprise.from)}</p>
           <p className="mt-1 text-sm text-muted">Custom quotation based on your requirements</p>
           <p className="mt-3 text-sm text-soft sm:mt-4">For hospitals and practices that need customized workflows, branding, deployment, integrations and managed technical support.</p>
-          <ul className="mt-4 flex-1 space-y-1.5 sm:mt-6 sm:space-y-2.5 text-sm text-soft">
-            {enterpriseIncludes.map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />{i}</li>)}
-          </ul>
+          <Includes items={enterpriseIncludes} />
           <div className="mt-5 flex flex-col gap-2 sm:mt-8 sm:flex-row">
             <button type="button" onClick={() => openBooking("hospital")} className="flex-1 rounded-xl bg-emerald-400 px-4 py-3 text-sm font-semibold text-slate-950 hover:bg-emerald-300">Discuss Your Requirements</button>
             <button type="button" onClick={() => openBooking("hospital")} className="flex-1 rounded-xl border border-line2 px-4 py-3 text-sm font-semibold text-fg hover:bg-hover">Book an Enterprise Demo</button>
@@ -71,7 +86,7 @@ export default function Pricing() {
         Customization, additional integrations, hosting, messaging charges and ongoing support terms depend on the agreed package.
       </p>
 
-      <div className="mx-auto mt-8 max-w-3xl sm:mt-12">
+      <div className="mx-auto mt-8 max-w-3xl max-sm:hidden sm:mt-12">
         <h3 className="mb-4 text-lg font-semibold text-fg">Pricing questions</h3>
         <Accordion items={pricingFaq} />
       </div>
