@@ -3,8 +3,9 @@ import LegalPage from "@/components/site/LegalPage";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | VetOS",
+  title: "Privacy Policy",
   description: "How VetOS handles clinic data, patient records and the details you send us.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

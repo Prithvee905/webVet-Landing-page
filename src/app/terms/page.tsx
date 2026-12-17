@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/site/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | VetOS",
+  title: "Terms of Service",
   description: "The terms for using VetOS, including the free trial, clinical responsibility and what is included.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

@@ -17,9 +17,9 @@ export default function Problem() {
       title="Software shaped around your clinic, not the other way round"
       intro="Plenty of clinic software tries to do everything for everyone. VetOS does what your practice needs, and the VetOS team takes care of the technical side."
     >
-      <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2">
+      <div className="swipe mx-auto max-w-5xl sm:grid sm:grid-cols-2 sm:gap-4">
         {points.map(({ Icon, title, body }) => (
-          <div key={title} className="lift rounded-2xl border border-line bg-surface/95 p-6">
+          <div key={title} className="lift rounded-2xl border border-line bg-surface/95 p-5 sm:p-6">
             <Icon className="mb-4 h-5 w-5 text-brand" aria-hidden />
             <h3 className="text-lg font-medium text-fg">{title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-soft">{body}</p>

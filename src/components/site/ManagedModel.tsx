@@ -1,6 +1,7 @@
 import React from "react";
 import { Info } from "lucide-react";
 import Section from "./Section";
+import { Accordion } from "./Faq";
 import { transparency } from "@/config/site";
 
 const steps = [
@@ -20,9 +21,9 @@ export default function ManagedModel() {
       title="A managed model: you run the clinic, we run the technology"
       intro="For hospitals and larger practices, VetOS is delivered as a customized solution rather than a one-size-fits-all subscription."
     >
-      <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <ol className="swipe sm:grid sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
         {steps.map(([t, d], i) => (
-          <li key={t} className="lift rounded-2xl border border-line bg-surface p-6">
+          <li key={t} className="lift rounded-2xl border border-line bg-surface p-5 sm:p-6">
             <span className="mb-4 flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/40 text-sm font-semibold text-brand">{i + 1}</span>
             <h3 className="font-medium text-fg">{t}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">{d}</p>
@@ -30,10 +31,11 @@ export default function ManagedModel() {
         ))}
       </ol>
 
-      <div className="mt-14 rounded-2xl border border-line bg-alt p-6 sm:p-8">
-        <h3 className="text-xl font-semibold text-fg">Transparency: hosting, ownership and costs</h3>
-        <p className="mt-2 flex gap-2 text-sm text-warn"><Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> These terms are set per project. Where an answer says &ldquo;to be agreed&rdquo;, it is confirmed in writing before you commit.</p>
-        <dl className="mt-6 grid gap-6 md:grid-cols-2">
+      <div className="mt-6 rounded-2xl border border-line bg-alt p-4 sm:mt-14 sm:p-8">
+        <h3 className="text-base font-semibold text-fg sm:text-xl">Transparency: hosting, ownership and costs</h3>
+        <p className="mt-2 flex gap-2 text-xs text-warn sm:text-sm"><Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> These terms are set per project. Where an answer says &ldquo;to be agreed&rdquo;, it is confirmed in writing before you commit.</p>
+        <div className="mt-4 md:hidden"><Accordion items={transparency} /></div>
+        <dl className="mt-6 hidden gap-6 md:grid md:grid-cols-2">
           {transparency.map((t) => (
             <div key={t.q}>
               <dt className="font-medium text-fg">{t.q}</dt>

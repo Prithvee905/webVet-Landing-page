@@ -12,8 +12,8 @@ export default function Footer() {
   const { openBooking } = useBooking();
   return (
     <footer className="border-t border-line bg-page">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
-        <div>
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:gap-10 sm:px-6 sm:py-14 md:grid-cols-4 lg:px-8">
+        <div className="max-md:col-span-2">
           <Logo />
           <p className="mt-4 max-w-xs text-sm text-muted">Your clinic. Your workflow. Your software.</p>
         </div>
@@ -26,7 +26,7 @@ export default function Footer() {
             <li><Link className={link} href="/#pricing">Pricing</Link></li>
           </ul>
         </nav>
-        <nav aria-label="Contact">
+        <nav aria-label="Contact" className="max-md:col-span-2 max-md:row-start-3">
           <h2 className="mb-3 text-sm font-medium text-fg">Get in touch</h2>
           <ul className="space-y-2">
             <li><button type="button" className={link} onClick={() => openBooking("clinic")}>Book a demo</button></li>

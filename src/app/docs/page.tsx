@@ -5,8 +5,9 @@ import Footer from "@/components/site/Footer";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Documentation | VetOS",
+  title: "Documentation",
   description: "A plain-language guide to how VetOS works: daily workflow, appointments, billing, WhatsApp, branding, branches and support.",
+  alternates: { canonical: "/docs" },
 };
 
 interface Doc {

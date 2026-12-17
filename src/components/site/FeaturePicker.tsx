@@ -49,7 +49,7 @@ export default function FeaturePicker() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggle(m.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm transition-all duration-200 active:scale-95 ${active ? "border-emerald-400 bg-emerald-400/15 text-fg" : "border-line2 text-muted hover:border-emerald-400/60 hover:text-fg"}`}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs transition-all sm:px-3.5 sm:py-2 sm:text-sm duration-200 active:scale-95 ${active ? "border-emerald-400 bg-emerald-400/15 text-fg" : "border-line2 text-muted hover:border-emerald-400/60 hover:text-fg"}`}
                   >
                     {active ? <Check className="h-3.5 w-3.5 text-brand" aria-hidden /> : <Plus className="h-3.5 w-3.5" aria-hidden />}
                     {m.label}
@@ -72,8 +72,8 @@ export default function FeaturePicker() {
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
             <span className="ml-3 text-xs text-faint">Your VetOS workspace · preview</span>
           </div>
-          <div className="grid min-h-[320px] sm:grid-cols-[210px_1fr]">
-            <nav aria-label="Your workspace menu" className="border-b border-line p-3 sm:border-b-0 sm:border-r">
+          <div className="grid sm:min-h-[320px] sm:grid-cols-[210px_1fr]">
+            <nav aria-label="Your workspace menu" className="hidden border-r border-line p-3 sm:block">
               <ul className="space-y-1" aria-live="polite">
                 {chosen.length === 0 && <li className="px-2 py-3 text-sm text-faint">Nothing selected yet.</li>}
                 {chosen.map((m) => (

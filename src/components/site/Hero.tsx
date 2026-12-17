@@ -33,7 +33,7 @@ function Rotator() {
 export default function Hero() {
   const { openBooking } = useBooking();
   return (
-    <section className="relative overflow-hidden pb-20 pt-32 sm:pb-28 sm:pt-44">
+    <section className="relative overflow-hidden pb-10 pt-24 sm:pb-28 sm:pt-44">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(16,185,129,0.18),transparent)]" />
       <div aria-hidden className="float-slow pointer-events-none absolute -left-24 top-40 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl" />
       <div aria-hidden className="float-slow pointer-events-none absolute -right-24 top-80 h-80 w-80 rounded-full bg-teal-400/15 blur-3xl [animation-delay:-4s]" />
@@ -44,11 +44,11 @@ export default function Hero() {
           <span className="block">Only the workflows</span>
           <span className="block">your <Rotator /> actually uses.</span>
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-fg">
+        <p className="mx-auto mt-4 max-w-2xl text-pretty text-base sm:mt-6 sm:text-lg leading-relaxed text-fg">
           Most veterinary software is packed with features you never open, and still misses the one you need. VetOS is built around how your clinic works, with your branding, at a price that doesn&rsquo;t keep climbing.
         </p>
-        <p className="mt-5 font-medium text-brand">Your clinic. Your workflow. Your software.</p>
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <p className="mt-5 hidden font-medium text-brand sm:block">Your clinic. Your workflow. Your software.</p>
+        <div className="mt-6 flex flex-col sm:mt-9 items-center justify-center gap-3 sm:flex-row">
           <button type="button" onClick={() => openBooking("clinic")} className="group inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-300">
             Book a Demo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
           </button>
@@ -56,19 +56,19 @@ export default function Hero() {
             Build your VetOS
           </a>
         </div>
-        <dl className="mx-auto mt-12 grid max-w-2xl gap-3 text-left sm:grid-cols-2">
-          <div className="lift rounded-xl border border-line bg-surface/90 p-4">
+        <dl className="mx-auto mt-6 grid max-w-2xl grid-cols-2 gap-2 text-left sm:mt-12 sm:gap-3">
+          <div className="lift rounded-xl border border-line bg-surface/90 p-3 text-sm sm:p-4 sm:text-base">
             <dt className="text-xs uppercase tracking-widest text-muted">Basic plan</dt>
-            <dd className="mt-1 text-fg">From <span className="text-2xl font-semibold">₹4,999</span>/year · 24/7 support</dd>
+            <dd className="mt-1 text-fg">From <span className="text-xl font-semibold sm:text-2xl">₹4,999</span>/year · 24/7 support</dd>
           </div>
-          <div className="lift rounded-xl border border-emerald-400/30 bg-surface/90 p-4">
+          <div className="lift rounded-xl border border-emerald-400/30 bg-surface/90 p-3 text-sm sm:p-4 sm:text-base">
             <dt className="text-xs uppercase tracking-widest text-brand">Enterprise</dt>
-            <dd className="mt-1 text-fg">From <span className="text-2xl font-semibold">₹34,999</span> · customized · 24/7 support</dd>
+            <dd className="mt-1 text-fg">From <span className="text-xl font-semibold sm:text-2xl">₹34,999</span> · customized · 24/7 support</dd>
           </div>
         </dl>
       </div>
 
-      <Reveal className="relative mx-auto mt-16 max-w-5xl px-4 sm:px-6">
+      <Reveal className="relative mx-auto mt-16 hidden max-w-5xl px-4 sm:px-6 md:block">
         <div id="preview" className="scroll-mt-20">
           <p className="mb-3 text-center text-sm text-muted">Try it: register a pet, write notes, prescribe, and print a branded invoice.</p>
           <ProductPreview />

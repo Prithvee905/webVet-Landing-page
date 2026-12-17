@@ -29,38 +29,51 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vetosclinic.com"),
-  title: "VetOS | Veterinary software that works the way your clinic does",
+  title: {
+    default: "VetOS | Veterinary Clinic & Hospital Management Software in India",
+    template: "%s | VetOS",
+  },
   description:
-    "Veterinary clinic and hospital management software for India. Start with an affordable Basic plan from ₹4,999/year, or an Enterprise white-label solution for your hospital.",
+    "Veterinary clinic and hospital management software for India: pet records, SOAP notes, prescriptions, GST-ready invoices, pharmacy, appointments and WhatsApp reminders. Basic plan from ₹4,999/year with a 7-day free trial and 24/7 support.",
+  applicationName: "VetOS",
+  category: "software",
   keywords: [
     "veterinary software india",
+    "veterinary clinic management software",
+    "veterinary hospital management software",
     "vet practice management software",
-    "veterinary clinic ERP",
+    "pet clinic software",
     "pet clinic billing software india",
-    "veterinary SOAP records",
-    "animal hospital management system",
-    "veterinary inventory software",
+    "veterinary GST invoice software",
+    "veterinary prescription software",
+    "veterinary SOAP notes",
+    "veterinary pharmacy inventory software",
+    "vet clinic WhatsApp reminders",
   ],
-  authors: [{ name: "VetOS Clinical Technologies" }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "VetOS | Your clinic. Your workflow. Your software.",
+    title: "VetOS | Only the workflows your clinic actually uses",
     description:
-      "Patient records, consultations, prescriptions and billing, with clinic-specific branding and managed setup for veterinary hospitals.",
-    url: "https://vetosclinic.com",
+      "Veterinary clinic and hospital software for India. Records, prescriptions, GST-ready invoices, pharmacy and WhatsApp reminders. Basic plan from ₹4,999/year.",
+    url: "/",
     siteName: "VetOS",
     locale: "en_IN",
     type: "website",
   },
   twitter: {
-    card: "summary",
-    title: "VetOS | Your clinic. Your workflow. Your software.",
+    card: "summary_large_image",
+    title: "VetOS | Only the workflows your clinic actually uses",
     description:
-      "Veterinary clinic and hospital software with clinic-specific branding and managed setup.",
+      "Veterinary clinic and hospital software for India. Basic plan from ₹4,999/year with 24/7 support.",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export default function RootLayout({

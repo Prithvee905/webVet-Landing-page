@@ -53,15 +53,15 @@ export default function ProductTour() {
         ))}
       </div>
 
-      <div role="tabpanel" id={`tour-panel-${active}`} aria-labelledby={`tour-tab-${active}`} className="grid gap-8 rounded-2xl border border-line bg-surface p-5 sm:p-8 lg:grid-cols-[1fr_1.5fr]">
+      <div role="tabpanel" id={`tour-panel-${active}`} aria-labelledby={`tour-tab-${active}`} className="grid gap-4 rounded-2xl border border-line bg-surface p-4 sm:gap-8 sm:p-8 lg:grid-cols-[1fr_1.5fr]">
         <div>
           <h3 className="text-xl font-semibold text-fg">{current.label}</h3>
-          <ul className="mt-4 space-y-3 text-sm text-soft">
+          <ul className="mt-4 space-y-3 text-sm text-soft max-sm:hidden">
             {current.points.map((p) => (
               <li key={p} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden />{p}</li>
             ))}
           </ul>
-          <p className="mt-6 text-xs text-faint">Simulated interface with fictional data.</p>
+          <p className="mt-1 text-xs text-faint sm:mt-6">Simulated interface with fictional data.</p>
         </div>
         <div key={active} className="fade-in min-w-0">
           {active === "reception" && <Reception />}

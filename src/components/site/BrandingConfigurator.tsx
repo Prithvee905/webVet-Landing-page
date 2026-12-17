@@ -83,7 +83,7 @@ export default function BrandingConfigurator() {
       intro="Change the fields to see how a VetOS-powered solution can carry your clinic's identity. The clinic name here is fictional."
       tone="alt"
     >
-      <div className="grid gap-8 lg:grid-cols-[320px_1fr]">
+      <div className="grid gap-4 sm:gap-8 lg:grid-cols-[320px_1fr]">
         <form className="space-y-4 rounded-2xl border border-line bg-surface p-5" onSubmit={(e) => e.preventDefault()}>
           <div><label htmlFor="br-name" className="mb-1 block text-xs text-muted">Clinic name</label><input id="br-name" className={field} value={b.name} maxLength={40} onChange={set("name")} /></div>
           <div>
@@ -93,7 +93,7 @@ export default function BrandingConfigurator() {
             {b.logo && <button type="button" onClick={() => setLogo(undefined)} className="mt-2 text-xs text-brand underline">Remove logo</button>}
             <p className={`mt-1 text-[11px] ${logoError ? "text-danger" : "text-faint"}`} role={logoError ? "alert" : undefined}>{logoError || "Stays in your browser. It is not uploaded."}</p>
           </div>
-          <div><label htmlFor="br-ini" className="mb-1 block text-xs text-muted">Logo initials (up to 3)</label><input id="br-ini" className={field} value={b.initials} maxLength={3} onChange={set("initials")} /></div>
+          <div className="max-sm:hidden"><label htmlFor="br-ini" className="mb-1 block text-xs text-muted">Logo initials (up to 3)</label><input id="br-ini" className={field} value={b.initials} maxLength={3} onChange={set("initials")} /></div>
           <fieldset>
             <legend className="mb-1 text-xs text-muted">Accent color</legend>
             <div className="flex gap-2">
@@ -103,9 +103,9 @@ export default function BrandingConfigurator() {
               ))}
             </div>
           </fieldset>
-          <div><label htmlFor="br-inv" className="mb-1 block text-xs text-muted">Invoice header</label><input id="br-inv" className={field} value={b.invoiceHeader} maxLength={40} onChange={set("invoiceHeader")} /></div>
-          <div><label htmlFor="br-rx" className="mb-1 block text-xs text-muted">Prescription header</label><input id="br-rx" className={field} value={b.rxHeader} maxLength={40} onChange={set("rxHeader")} /></div>
-          <div><label htmlFor="br-ft" className="mb-1 block text-xs text-muted">Footer text</label><input id="br-ft" className={field} value={b.footer} maxLength={70} onChange={set("footer")} /></div>
+          <div className="max-sm:hidden"><label htmlFor="br-inv" className="mb-1 block text-xs text-muted">Invoice header</label><input id="br-inv" className={field} value={b.invoiceHeader} maxLength={40} onChange={set("invoiceHeader")} /></div>
+          <div className="max-sm:hidden"><label htmlFor="br-rx" className="mb-1 block text-xs text-muted">Prescription header</label><input id="br-rx" className={field} value={b.rxHeader} maxLength={40} onChange={set("rxHeader")} /></div>
+          <div className="max-sm:hidden"><label htmlFor="br-ft" className="mb-1 block text-xs text-muted">Footer text</label><input id="br-ft" className={field} value={b.footer} maxLength={70} onChange={set("footer")} /></div>
         </form>
 
         <div>
@@ -115,10 +115,10 @@ export default function BrandingConfigurator() {
             ))}
           </div>
           <div className="grid gap-4 sm:grid-cols-2" aria-live="polite">
-            <figure><figcaption className="mb-2 text-xs font-medium uppercase tracking-wider text-faint">Before: generic software</figcaption><Doc brand={b} kind={kind} generic /></figure>
+            <figure className="max-sm:hidden"><figcaption className="mb-2 text-xs font-medium uppercase tracking-wider text-faint">Before: generic software</figcaption><Doc brand={b} kind={kind} generic /></figure>
             <figure><figcaption className="mb-2 text-xs font-medium uppercase tracking-wider text-brand">After: your clinic</figcaption><Doc brand={b} kind={kind} /></figure>
           </div>
-          <p className="mt-5 rounded-lg border border-line bg-surface p-4 text-sm leading-relaxed text-muted">
+          <p className="mt-3 rounded-lg border border-line bg-surface p-3 text-xs sm:mt-5 sm:p-4 sm:text-sm leading-relaxed text-muted">
             This is an illustration. Final branding capabilities depend on the package you purchase and how it is implemented. We do not claim that every third-party component, such as WhatsApp messages, login screens or URLs, can be white-labelled; we will confirm what is supported for your setup.
           </p>
           <button type="button" onClick={() => openBooking("hospital")} className="mt-4 rounded-xl bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-300">Discuss your branding</button>

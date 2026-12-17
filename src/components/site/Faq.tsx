@@ -10,7 +10,7 @@ export function Accordion({ items }: { items: QA[] }) {
     <div className="divide-y divide-line rounded-2xl border border-line bg-surface">
       {items.map((it) => (
         <details key={it.q} className="group px-5">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-medium text-fg marker:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400 [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3 text-left text-sm font-medium sm:py-4 sm:text-base text-fg marker:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400 [&::-webkit-details-marker]:hidden">
             {it.q}
             <ChevronDown className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" aria-hidden />
           </summary>
@@ -29,7 +29,7 @@ export const pricingFaq: QA[] = [
   { q: "How is customization priced?", a: `Enterprise starts at ${inr(pricing.enterprise.from)}. Additional custom functionality is quoted separately once we understand your requirements.` },
 ];
 
-const faq: QA[] = [
+export const faq: QA[] = [
   { q: "What is VetOS?", a: "Veterinary clinic and hospital management software covering patient records, consultations, prescriptions, billing and day-to-day clinic operations, with setup and ongoing management support from our team." },
   { q: "Is VetOS suitable for small clinics?", a: `Yes. The Basic plan starts at ${inr(pricing.clinic.from)} per year and is designed for individual clinics, with a ${pricing.clinic.trialDays}-day free trial and 24/7 support.` },
   { q: "Can the software be customized?", a: "Yes, under the Enterprise plan. Workflows, branding and integrations are agreed with you, and custom functionality is available for an additional agreed fee." },
@@ -49,7 +49,14 @@ const faq: QA[] = [
 export default function Faq() {
   return (
     <Section id="faq" eyebrow="FAQ" title="Practical questions, plain answers" tone="alt">
-      <div className="mx-auto max-w-3xl"><Accordion items={faq} /></div>
+      <div className="faq-short mx-auto max-w-3xl">
+        <Accordion items={faq} />
+        <label className="mt-3 flex cursor-pointer justify-center rounded-xl border border-line2 py-3 text-sm font-semibold text-fg has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-emerald-400 md:hidden">
+          <input type="checkbox" className="peer sr-only" />
+          <span className="peer-checked:hidden">Show all {faq.length} questions</span>
+          <span className="hidden peer-checked:inline">Show fewer</span>
+        </label>
+      </div>
     </Section>
   );
 }
