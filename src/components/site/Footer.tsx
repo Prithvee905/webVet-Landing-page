@@ -40,6 +40,7 @@ export default function Footer() {
             <li><Link className={link} href="/docs">Documentation</Link></li>
             <li><Link className={link} href="/privacy">Privacy Policy</Link></li>
             <li><Link className={link} href="/terms">Terms of Service</Link></li>
+            <li><Link className={link} href="/data-deletion">Data Deletion</Link></li>
           </ul>
         </nav>
       </div>
