@@ -16,14 +16,14 @@ export const navLinks = [
 
 export function Logo() {
   return (
-    <span className="flex items-center gap-2.5">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/vetos-mark.png" alt="" width={476} height={262} className="h-7 w-auto" />
-      <span className="flex items-center text-lg font-extrabold tracking-tight">
-        <span className="text-brand">VET</span>
-        <span className="ml-1 rounded-[4px] bg-ink px-1.5 py-0.5 text-accent dark:bg-surface">OS</span>
-      </span>
-    </span>
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img
+      src="/vetos-logo-h.png"
+      alt="VetOS"
+      width={1175}
+      height={298}
+      className="h-8 w-auto rounded-md dark:bg-[#F7F9FF] dark:px-1.5 dark:py-1 sm:h-9"
+    />
   );
 }
 

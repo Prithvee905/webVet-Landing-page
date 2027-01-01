@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 const pets = [
-  { id: "dog", src: "/vetos-dog.png", name: "Biscuit", species: "dog", say: "Woof!" },
-  { id: "cat", src: "/vetos-cat.png", name: "Mochi", species: "cat", say: "Meow!" },
+  { id: "dog", src: "/vetos-dog.png", name: "Biscuit", species: "dog", say: "Woof!", w: 274, h: 204 },
+  { id: "cat", src: "/vetos-cat.png", name: "Mochi", species: "cat", say: "Meow!", w: 204, h: 214 },
 ];
 
 /** The two faces from the VetOS logo, as pets that look toward the pointer and
@@ -48,14 +48,14 @@ export default function Pets() {
 
   return (
     <div className="mt-7 sm:mt-8">
-      <div ref={box} className="flex items-center justify-center gap-5">
+      <div ref={box} className="flex items-end justify-center gap-4 sm:gap-6">
         {pets.map((p, i) => (
           <button
             key={p.id}
             type="button"
             onClick={() => setPoked(p.id)}
             aria-label={`${p.name} the ${p.species}, say hello`}
-            className="relative rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            className="relative rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           >
             <span
               className="pet-tilt block"
@@ -65,10 +65,10 @@ export default function Pets() {
               <img
                 src={p.src}
                 alt=""
-                width={176}
-                height={176}
+                width={p.w}
+                height={p.h}
                 style={{ animationDelay: i ? "-3s" : undefined }}
-                className={`pet h-[60px] w-[60px] rounded-full bg-surface shadow-md ring-1 ring-line sm:h-[76px] sm:w-[76px] ${poked === p.id ? "pet-hop" : ""}`}
+                className={`pet h-[58px] w-auto sm:h-[74px] ${poked === p.id ? "pet-hop" : ""}`}
               />
             </span>
             <span

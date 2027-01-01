@@ -12,7 +12,7 @@ export default function StructuredData() {
         "@id": org,
         name: site.name,
         url: site.url,
-        logo: `${site.url}/vetos-mark.png`,
+        logo: `${site.url}/vetos-logo.png`,
         email: site.supportEmail,
         areaServed: "IN",
       },
