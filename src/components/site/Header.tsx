@@ -14,25 +14,6 @@ export const navLinks = [
   { label: "FAQ", href: "/#faq" },
 ];
 
-function ScrollProgress() {
-  const [pct, setPct] = useState(0);
-  useEffect(() => {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setPct(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
-  }, []);
-  return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]" aria-hidden>
-      <div className="h-full bg-accent" style={{ width: `${pct}%` }} />
-    </div>
-  );
-}
-
 export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
@@ -67,7 +48,6 @@ export default function Header() {
   }, [open]);
 
   return (
-    <><ScrollProgress />
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors ${scrolled || open ? "border-b border-line bg-page/90 backdrop-blur" : "bg-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label="VetOS home" className="rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"><Logo /></Link>
@@ -118,6 +98,6 @@ export default function Header() {
           </ul>
         </nav>
       )}
-    </header></>
+    </header>
   );
 }

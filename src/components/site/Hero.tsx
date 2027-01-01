@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { useBooking } from "./Booking";
 import ProductPreview from "./ProductPreview";
 import Reveal from "./Reveal";
+import Pets from "./Pets";
 
 const words = ["clinic", "hospital"];
 
@@ -56,6 +57,8 @@ export default function Hero() {
             Build your VetOS
           </a>
         </div>
+        <Pets />
+
         <dl className="mx-auto mt-6 grid max-w-2xl grid-cols-2 gap-2 text-left sm:mt-12 sm:gap-3">
           <div className="lift rounded-xl border border-line bg-surface/90 p-3 text-sm sm:p-4 sm:text-base">
             <dt className="text-xs uppercase tracking-widest text-muted">Basic plan</dt>

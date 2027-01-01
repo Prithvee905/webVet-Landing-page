@@ -185,8 +185,13 @@
   .fade-in { animation: fade-in .35s ease both; }
   .float-slow { animation: float 9s ease-in-out infinite; }
   .rotator > span { transition: opacity .5s ease, transform .5s ease; }
+  .pet { animation: pet-idle 6s ease-in-out infinite; }
+  .pet-tilt { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .pet-hop { animation: pet-hop .7s cubic-bezier(.3,1.4,.4,1); }
 }
 @keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pet-idle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes pet-hop { 0% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-14px) rotate(-8deg); } 70% { transform: translateY(0) rotate(5deg); } 100% { transform: translateY(0) rotate(0); } }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 
 /* Phone layout: card rows swipe sideways instead of stacking, to keep the page short. */
