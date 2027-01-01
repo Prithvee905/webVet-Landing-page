@@ -17,7 +17,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-page text-fg">
       <StructuredData />
       <BookingProvider>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-emerald-400 focus:px-4 focus:py-2 focus:text-slate-950">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">
           Skip to content
         </a>
         <Header />

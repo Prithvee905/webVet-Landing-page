@@ -3,60 +3,85 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
-  /* Default Light Mode (White & Slate) */
-  :root {
-    --background: #FFFFFF;
-    --background-secondary: #F8FAFC;
+  /* Brand palette, taken from the VetOS logo:
+     blue #2B4BFF, lime #D7FF3F, black #0A0A0A on lavender #EAEFFF. */
+  :root, .light {
+    --background: #F7F9FF;
+    --background-secondary: #EAEFFF;
     --background-card: #FFFFFF;
-    --foreground: #0F172A;
-    --foreground-muted: #64748B;
-    --primary: #059669;
-    --primary-hover: #047857;
-    --primary-glow: rgba(5, 150, 105, 0.12);
-    --border-subtle: #E2E8F0;
-    --border-highlight: rgba(5, 150, 105, 0.35);
-  }
+    --foreground: #0A0A0A;
+    --foreground-muted: #4E5770;
+    --primary: #2B4BFF;
+    --primary-hover: #1E3BE0;
+    --primary-glow: rgba(43, 75, 255, 0.12);
+    --border-subtle: #D8E0F8;
+    --border-highlight: rgba(43, 75, 255, 0.35);
 
-  /* Automatic System Dark Mode or .dark class */
-  @media (prefers-color-scheme: dark) {
-    :root:not(.light) {
-      --background: #0B0F19;
-      --background-secondary: #111827;
-      --background-card: #151F32;
-      --foreground: #F8FAFC;
-      --foreground-muted: #94A3B8;
-      --primary: #10B981;
-      --primary-hover: #059669;
-      --primary-glow: rgba(16, 185, 129, 0.15);
-      --border-subtle: #1E293B;
-      --border-highlight: rgba(16, 185, 129, 0.35);
-    }
+    --page: #F7F9FF;
+    --alt: #EAEFFF;
+    --surface: #FFFFFF;
+    --fg: #0A0A0A;
+    --soft: #2A3146;
+    --muted: #4E5770;
+    --faint: #646E8C;
+    --line: #D8E0F8;
+    --line2: #BCC8F0;
+    --hover: rgba(43, 75, 255, 0.06);
+    --active: rgba(43, 75, 255, 0.12);
+    --brand: #2B4BFF;
+    --accent: #D7FF3F;
+    --accent-hi: #C9F522;
+    --ink: #0A0A0A;
+    --warn: #8A4B00;
+    --danger: #BE123C;
+    --info: #1D4ED8;
   }
 
   .dark {
-    --background: #0B0F19;
-    --background-secondary: #111827;
-    --background-card: #151F32;
-    --foreground: #F8FAFC;
-    --foreground-muted: #94A3B8;
-    --primary: #10B981;
-    --primary-hover: #059669;
-    --primary-glow: rgba(16, 185, 129, 0.15);
-    --border-subtle: #1E293B;
-    --border-highlight: rgba(16, 185, 129, 0.35);
+    --background: #07080F;
+    --background-secondary: #0C1020;
+    --background-card: #121729;
+    --foreground: #F7F9FF;
+    --foreground-muted: #9AA5C2;
+    --primary: #8DA2FF;
+    --primary-hover: #A8B8FF;
+    --primary-glow: rgba(141, 162, 255, 0.15);
+    --border-subtle: rgba(255, 255, 255, 0.10);
+    --border-highlight: rgba(141, 162, 255, 0.35);
+
+    --page: #07080F;
+    --alt: #0C1020;
+    --surface: #121729;
+    --fg: #F7F9FF;
+    --soft: #C9D2EA;
+    --muted: #9AA5C2;
+    --faint: #828DAC;
+    --line: rgba(255, 255, 255, 0.10);
+    --line2: rgba(255, 255, 255, 0.17);
+    --hover: rgba(255, 255, 255, 0.06);
+    --active: rgba(255, 255, 255, 0.12);
+    --brand: #8DA2FF;
+    --accent: #D7FF3F;
+    --accent-hi: #E4FF7A;
+    --ink: #0A0A0A;
+    --warn: #FCD34D;
+    --danger: #FB7185;
+    --info: #93C5FD;
   }
 
-  .light {
-    --background: #FFFFFF;
-    --background-secondary: #F8FAFC;
-    --background-card: #FFFFFF;
-    --foreground: #0F172A;
-    --foreground-muted: #64748B;
-    --primary: #059669;
-    --primary-hover: #047857;
-    --primary-glow: rgba(5, 150, 105, 0.12);
-    --border-subtle: #E2E8F0;
-    --border-highlight: rgba(5, 150, 105, 0.35);
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+      --background: #07080F;
+      --background-secondary: #0C1020;
+      --background-card: #121729;
+      --foreground: #F7F9FF;
+      --foreground-muted: #9AA5C2;
+      --primary: #8DA2FF;
+      --primary-hover: #A8B8FF;
+      --primary-glow: rgba(141, 162, 255, 0.15);
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --border-highlight: rgba(141, 162, 255, 0.35);
+    }
   }
 
   * {
@@ -83,22 +108,22 @@
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #94A3B8;
+  background: #BCC8F0;
   border-radius: 4px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: rgba(255,255,255,.16);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #64748B;
+  background: #8FA0D8;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: rgba(255,255,255,.26);
 }
 
 /* Linear / Stripe style glow effects */
-.glow-emerald {
-  box-shadow: 0 0 50px -12px rgba(16, 185, 129, 0.25);
+.glow-brand {
+  box-shadow: 0 0 50px -12px rgba(43, 75, 255, 0.25);
 }
 
 .glow-card {
@@ -109,7 +134,7 @@
 }
 
 .glow-card-active {
-  box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15), 0 0 0 1px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 10px 30px -10px rgba(43, 75, 255, 0.15), 0 0 0 1px rgba(43, 75, 255, 0.35);
 }
 
 /* Thermal receipt font emulation */
@@ -127,42 +152,6 @@
   animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/* Site theme tokens: green + white (light) and deep slate + green (dark) */
-:root, .light {
-  --page: #FFFFFF;
-  --alt: #F0FDF4;
-  --surface: #FFFFFF;
-  --fg: #0F172A;
-  --soft: #334155;
-  --muted: #475569;
-  --faint: #64748B;
-  --line: #D1E7DB;
-  --line2: #A7CDB8;
-  --hover: rgba(5, 150, 105, 0.07);
-  --active: rgba(5, 150, 105, 0.14);
-  --brand: #047857;
-  --warn: #92400E;
-  --danger: #BE123C;
-  --info: #0369A1;
-}
-.dark {
-  --page: #0B0F19;
-  --alt: #0E1422;
-  --surface: #111827;
-  --fg: #FFFFFF;
-  --soft: #CBD5E1;
-  --muted: #94A3B8;
-  --faint: #94A3B8;
-  --line: rgba(255, 255, 255, 0.1);
-  --line2: rgba(255, 255, 255, 0.15);
-  --hover: rgba(255, 255, 255, 0.05);
-  --active: rgba(255, 255, 255, 0.1);
-  --brand: #34D399;
-  --warn: #FCD34D;
-  --danger: #FB7185;
-  --info: #7DD3FC;
-}
-
 @theme inline {
   --color-page: var(--page);
   --color-alt: var(--alt);
@@ -176,6 +165,9 @@
   --color-hover: var(--hover);
   --color-active: var(--active);
   --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-accent-hi: var(--accent-hi);
+  --color-ink: var(--ink);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
   --color-info: var(--info);
@@ -189,7 +181,7 @@
     .reveal.is-in { opacity: 1; transform: none; }
   }
   .lift { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-  .lift:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -14px rgba(16,185,129,.35); border-color: rgba(16,185,129,.5); }
+  .lift:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -14px rgba(43,75,255,.3); border-color: var(--brand); }
   .fade-in { animation: fade-in .35s ease both; }
   .float-slow { animation: float 9s ease-in-out infinite; }
   .rotator > span { transition: opacity .5s ease, transform .5s ease; }

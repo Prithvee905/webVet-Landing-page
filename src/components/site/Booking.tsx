@@ -28,7 +28,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
 }
 
 const field =
-  "w-full rounded-lg border bg-page px-3 py-2.5 text-sm text-fg placeholder-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-400";
+  "w-full rounded-lg border bg-page px-3 py-2.5 text-sm text-fg placeholder-[var(--faint)] focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand";
 
 const SLOTS = ["10:00 AM", "11:30 AM", "2:30 PM", "4:30 PM", "7:00 PM"];
 
@@ -76,7 +76,7 @@ function BookingForm({ initialKind, onDone }: { initialKind: BookingKind; onDone
     const pending = result.status === "pending";
     return (
       <div className="space-y-4 py-4 text-center" role="status">
-        <div className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full ${sent ? "bg-emerald-500/15 text-brand" : "bg-amber-500/15 text-warn"}`}>
+        <div className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full ${sent ? "bg-brand/15 text-brand" : "bg-amber-500/15 text-warn"}`}>
           {sent ? <CheckCircle2 className="h-6 w-6" aria-hidden /> : pending ? <Info className="h-6 w-6" aria-hidden /> : <AlertCircle className="h-6 w-6" aria-hidden />}
         </div>
         <h2 id="booking-title" className="text-xl font-semibold text-fg">
@@ -91,7 +91,7 @@ function BookingForm({ initialKind, onDone }: { initialKind: BookingKind; onDone
           {!sent && (
             <a
               href={mailtoFallback(`VetOS demo request: ${v.org}`, summary)}
-              className="rounded-lg bg-emerald-400 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-300"
+              className="rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-ink hover:bg-accent-hi"
             >
               Email {site.supportEmail}
             </a>
@@ -129,7 +129,7 @@ function BookingForm({ initialKind, onDone }: { initialKind: BookingKind; onDone
         <legend className="mb-1.5 text-xs font-medium text-soft">I am booking for a</legend>
         <div className="grid grid-cols-2 gap-2">
           {(["clinic", "hospital"] as const).map((k) => (
-            <label key={k} className={`cursor-pointer rounded-lg border px-3 py-2 text-center text-sm has-[:checked]:border-emerald-400 has-[:checked]:bg-emerald-400/10 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-emerald-400 ${"border-line2"}`}>
+            <label key={k} className={`cursor-pointer rounded-lg border px-3 py-2 text-center text-sm has-[:checked]:border-brand has-[:checked]:bg-brand/10 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${"border-line2"}`}>
               <input type="radio" name="kind" value={k} checked={v.kind === k} onChange={() => setV((p) => ({ ...p, kind: k }))} className="sr-only" />
               {k === "clinic" ? "Clinic" : "Hospital"}
             </label>
@@ -183,7 +183,7 @@ function BookingForm({ initialKind, onDone }: { initialKind: BookingKind; onDone
         </p>
       )}
 
-      <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 text-sm font-semibold text-slate-950 hover:bg-emerald-300 disabled:opacity-60">
+      <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-ink hover:bg-accent-hi disabled:opacity-60">
         {busy ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Submitting…</> : "Request demo"}
       </button>
     </form>

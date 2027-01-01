@@ -50,7 +50,7 @@ export default function FeaturePicker() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggle(m.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs transition-all sm:px-3.5 sm:py-2 sm:text-sm duration-200 active:scale-95 ${active ? "border-emerald-400 bg-emerald-400/15 text-fg" : "border-line2 text-muted hover:border-emerald-400/60 hover:text-fg"}`}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs transition-all sm:px-3.5 sm:py-2 sm:text-sm duration-200 active:scale-95 ${active ? "border-brand bg-brand/15 text-fg" : "border-line2 text-muted hover:border-brand/60 hover:text-fg"}`}
                   >
                     {active ? <Check className="h-3.5 w-3.5 text-brand" aria-hidden /> : <Plus className="h-3.5 w-3.5" aria-hidden />}
                     {m.label}
@@ -63,14 +63,14 @@ export default function FeaturePicker() {
           <form onSubmit={add} className="mt-5 flex gap-2">
             <label htmlFor="fp-custom" className="sr-only">Add your own requirement</label>
             <input id="fp-custom" value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={40} placeholder="Something we missed? Add it…"
-              className="min-w-0 flex-1 rounded-lg border border-line2 bg-page px-3 py-2.5 text-sm text-fg placeholder-slate-500 focus:border-emerald-400 focus:outline-none" />
-            <button className="rounded-lg bg-emerald-400 px-4 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-300">Add</button>
+              className="min-w-0 flex-1 rounded-lg border border-line2 bg-page px-3 py-2.5 text-sm text-fg placeholder-[var(--faint)] focus:border-brand focus:outline-none" />
+            <button className="rounded-lg bg-accent px-4 text-sm font-semibold text-ink transition-colors hover:bg-accent-hi">Add</button>
           </form>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-xl shadow-emerald-900/5">
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-xl shadow-brand/5">
           <div className="flex items-center gap-1.5 border-b border-line px-4 py-2.5" aria-hidden>
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+            <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" /><span className="h-2.5 w-2.5 rounded-full bg-brand/70" />
             <span className="ml-3 text-xs text-faint">Your VetOS workspace · preview</span>
           </div>
           <div className="grid sm:min-h-[320px] sm:grid-cols-[210px_1fr]">
@@ -89,7 +89,7 @@ export default function FeaturePicker() {
               <div>
                 <p className="text-3xl font-semibold tabular-nums text-fg">{chosen.length}<span className="text-lg font-normal text-muted"> of {mods.length} tools on</span></p>
                 <div className="mt-3 h-2 overflow-hidden rounded-full bg-hover" role="presentation">
-                  <div className="h-full rounded-full bg-emerald-400 transition-all duration-500" style={{ width: `${(chosen.length / mods.length) * 100}%` }} />
+                  <div className="h-full rounded-full bg-accent transition-all duration-500" style={{ width: `${(chosen.length / mods.length) * 100}%` }} />
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-soft">
                   {chosen.length === 0 ? "Pick a few tools to see your workspace take shape." : "A cleaner workspace: your team sees these screens and nothing else."}
@@ -97,7 +97,7 @@ export default function FeaturePicker() {
                 {chosen.some((m) => m.planned) && <p className="mt-2 text-xs text-warn">Tools marked Planned are not available yet.</p>}
                 {hasCustom && <p className="mt-2 text-xs text-info">Custom requirements are quoted separately under the Enterprise plan.</p>}
               </div>
-              <button type="button" onClick={() => openBooking(hasCustom ? "hospital" : "clinic")} className="mt-6 self-start rounded-xl bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-300">
+              <button type="button" onClick={() => openBooking(hasCustom ? "hospital" : "clinic")} className="mt-6 self-start rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-accent-hi">
                 {hasCustom ? "Discuss your custom needs" : "Book a demo with this setup"}
               </button>
             </div>

@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
-  Activity,
   ShieldCheck,
   Building2,
   User,
@@ -18,6 +17,7 @@ import {
 import { TrialFormData } from "@/types";
 import { submitLead, mailtoFallback, type LeadResult } from "@/lib/lead";
 import { site } from "@/config/site";
+import { Logo } from "@/components/site/Header";
 
 export default function TrialPage() {
   const [formData, setFormData] = useState<TrialFormData>({
@@ -84,14 +84,14 @@ export default function TrialPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] text-slate-900 dark:text-[#F8FAFC] py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden transition-colors">
+    <div className="min-h-screen bg-page text-fg py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden transition-colors">
 
       <div className="relative max-w-4xl mx-auto">
         {/* Back Link */}
         <div className="mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition"
+            className="inline-flex items-center gap-2 text-xs font-medium text-faint hover:text-fg dark:hover:text-white transition"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to VetOS Overview
@@ -101,74 +101,69 @@ export default function TrialPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Description Column */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="flex items-center gap-2 text-slate-900 dark:text-white">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-white font-bold">
-                <Activity className="w-4 h-4 stroke-[2.5]" />
-              </div>
-              <span className="text-xl font-bold tracking-tight">VetOS</span>
-            </div>
+            <Logo />
 
             <div>
-              <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <h1 className="text-3xl font-extrabold text-fg tracking-tight">
                 Start Your 7-Day Free Trial
               </h1>
-              <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              <p className="text-sm text-muted mt-2 leading-relaxed">
                 Try VetOS for 7 days. Tell us about your practice, and the VetOS team will set up your trial and contact you.
               </p>
             </div>
 
             <div className="space-y-3 pt-2">
-              <div className="flex items-start gap-3 text-xs text-slate-700 dark:text-slate-300">
-                <div className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex items-start gap-3 text-xs text-soft">
+                <div className="w-5 h-5 rounded-full bg-brand/20 text-brand dark:text-brand flex items-center justify-center shrink-0 mt-0.5">
                   <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                 </div>
                 <span>SOAP notes with reusable templates</span>
               </div>
-              <div className="flex items-start gap-3 text-xs text-slate-700 dark:text-slate-300">
-                <div className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex items-start gap-3 text-xs text-soft">
+                <div className="w-5 h-5 rounded-full bg-brand/20 text-brand dark:text-brand flex items-center justify-center shrink-0 mt-0.5">
                   <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                 </div>
                 <span>Prescriptions and GST-ready invoices</span>
               </div>
-              <div className="flex items-start gap-3 text-xs text-slate-700 dark:text-slate-300">
-                <div className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex items-start gap-3 text-xs text-soft">
+                <div className="w-5 h-5 rounded-full bg-brand/20 text-brand dark:text-brand flex items-center justify-center shrink-0 mt-0.5">
                   <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                 </div>
                 <span>No credit card required</span>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 shadow-sm">
-              <span className="text-slate-900 dark:text-slate-200 font-semibold block mb-1">
+            <div className="p-4 rounded-xl bg-surface border border-line text-xs text-muted shadow-sm">
+              <span className="text-fg font-semibold block mb-1">
                 After the trial:
               </span>
-              The Basic plan starts at <strong className="text-emerald-600 dark:text-emerald-400">₹4,999/year</strong> (about ₹13.70/day), with 24/7 support.
+              The Basic plan starts at <strong className="text-brand dark:text-brand">₹4,999/year</strong> (about ₹13.70/day), with 24/7 support.
             </div>
           </div>
 
           {/* Right Form Column */}
-          <div className="lg:col-span-7 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+          <div className="lg:col-span-7 bg-surface border border-line rounded-2xl p-6 sm:p-8 shadow-xl">
             {!isSuccess ? (
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                <h2 className="text-lg font-bold text-fg mb-2">
                   Practice Registration Details
                 </h2>
 
                 <div>
-                  <label htmlFor="clinicName" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label htmlFor="clinicName" className="block text-xs font-semibold text-soft mb-1">
                     Clinic / Hospital Name *
                   </label>
                   <div className="relative">
-                    <Building2 className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
+                    <Building2 className="absolute left-3 top-2.5 w-4 h-4 text-faint" />
                     <input
                       id="clinicName"
                       type="text"
                       placeholder="e.g. Cessna Pet Hospital"
                       value={formData.clinicName}
                       onChange={(e) => setFormData({ ...formData, clinicName: e.target.value })}
-                      className={`w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-[#0B0F19] border ${
-                        errors.clinicName ? "border-rose-500" : "border-slate-300 dark:border-slate-700"
-                      } rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 transition`}
+                      className={`w-full pl-9 pr-3 py-2 bg-page border ${
+                        errors.clinicName ? "border-rose-500" : "border-line2"
+                      } rounded-lg text-sm text-fg placeholder-[var(--faint)] focus:outline-none focus:border-brand transition`}
                     />
                   </div>
                   {errors.clinicName && (
@@ -177,20 +172,20 @@ export default function TrialPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="ownerName" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label htmlFor="ownerName" className="block text-xs font-semibold text-soft mb-1">
                     Chief Veterinarian / Owner Name *
                   </label>
                   <div className="relative">
-                    <User className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
+                    <User className="absolute left-3 top-2.5 w-4 h-4 text-faint" />
                     <input
                       id="ownerName"
                       type="text"
                       placeholder="Dr. Rajesh Kumar"
                       value={formData.ownerName}
                       onChange={(e) => setFormData({ ...formData, ownerName: e.target.value })}
-                      className={`w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-[#0B0F19] border ${
-                        errors.ownerName ? "border-rose-500" : "border-slate-300 dark:border-slate-700"
-                      } rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 transition`}
+                      className={`w-full pl-9 pr-3 py-2 bg-page border ${
+                        errors.ownerName ? "border-rose-500" : "border-line2"
+                      } rounded-lg text-sm text-fg placeholder-[var(--faint)] focus:outline-none focus:border-brand transition`}
                     />
                   </div>
                   {errors.ownerName && (
@@ -200,20 +195,20 @@ export default function TrialPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <label htmlFor="email" className="block text-xs font-semibold text-soft mb-1">
                       Email Address *
                     </label>
                     <div className="relative">
-                      <Mail className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
+                      <Mail className="absolute left-3 top-2.5 w-4 h-4 text-faint" />
                       <input
                         id="email"
                         type="email"
                         placeholder="rajesh@vetclinic.in"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className={`w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-[#0B0F19] border ${
-                          errors.email ? "border-rose-500" : "border-slate-300 dark:border-slate-700"
-                        } rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 transition`}
+                        className={`w-full pl-9 pr-3 py-2 bg-page border ${
+                          errors.email ? "border-rose-500" : "border-line2"
+                        } rounded-lg text-sm text-fg placeholder-[var(--faint)] focus:outline-none focus:border-brand transition`}
                       />
                     </div>
                     {errors.email && (
@@ -222,20 +217,20 @@ export default function TrialPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="phone" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <label htmlFor="phone" className="block text-xs font-semibold text-soft mb-1">
                       WhatsApp Number (India) *
                     </label>
                     <div className="relative">
-                      <Phone className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
+                      <Phone className="absolute left-3 top-2.5 w-4 h-4 text-faint" />
                       <input
                         id="phone"
                         type="tel"
                         placeholder="+91 98450 12345"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className={`w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-[#0B0F19] border ${
-                          errors.phone ? "border-rose-500" : "border-slate-300 dark:border-slate-700"
-                        } rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 transition`}
+                        className={`w-full pl-9 pr-3 py-2 bg-page border ${
+                          errors.phone ? "border-rose-500" : "border-line2"
+                        } rounded-lg text-sm text-fg placeholder-[var(--faint)] focus:outline-none focus:border-brand transition`}
                       />
                     </div>
                     {errors.phone && (
@@ -244,22 +239,22 @@ export default function TrialPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="city" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <label htmlFor="city" className="block text-xs font-semibold text-soft mb-1">
                       City *
                     </label>
                     <div className="relative">
-                      <MapPin className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
+                      <MapPin className="absolute left-3 top-2.5 w-4 h-4 text-faint" />
                       <input
                         id="city"
                         type="text"
                         placeholder="Bengaluru"
                         value={formData.city}
                         onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                        className={`w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-[#0B0F19] border ${
-                          errors.city ? "border-rose-500" : "border-slate-300 dark:border-slate-700"
-                        } rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 transition`}
+                        className={`w-full pl-9 pr-3 py-2 bg-page border ${
+                          errors.city ? "border-rose-500" : "border-line2"
+                        } rounded-lg text-sm text-fg focus:outline-none focus:border-brand transition`}
                       />
                     </div>
                     {errors.city && (
@@ -268,14 +263,14 @@ export default function TrialPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="state" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <label htmlFor="state" className="block text-xs font-semibold text-soft mb-1">
                       State
                     </label>
                     <select
                       id="state"
                       value={formData.state}
                       onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                      className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0B0F19] border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 transition"
+                      className="w-full px-3 py-2 bg-page border border-line2 rounded-lg text-sm text-fg focus:outline-none focus:border-brand transition"
                     >
                       <option value="Karnataka">Karnataka</option>
                       <option value="Maharashtra">Maharashtra</option>
@@ -287,8 +282,8 @@ export default function TrialPage() {
                     </select>
                   </div>
 
-                  <div>
-                    <label htmlFor="clinicType" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <div className="sm:col-span-2">
+                    <label htmlFor="clinicType" className="block text-xs font-semibold text-soft mb-1">
                       Practice Scope
                     </label>
                     <select
@@ -300,7 +295,7 @@ export default function TrialPage() {
                           clinicType: e.target.value as TrialFormData["clinicType"],
                         })
                       }
-                      className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0B0F19] border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 transition"
+                      className="w-full px-3 py-2 bg-page border border-line2 rounded-lg text-sm text-fg focus:outline-none focus:border-brand transition"
                     >
                       <option value="Single OPD Clinic">Single OPD Clinic</option>
                       <option value="Multi-Doctor Hospital">Multi-Doctor</option>
@@ -316,9 +311,9 @@ export default function TrialPage() {
                       type="checkbox"
                       checked={formData.termsAccepted}
                       onChange={(e) => setFormData({ ...formData, termsAccepted: e.target.checked })}
-                      className="mt-1 w-4 h-4 rounded border-slate-300 dark:border-slate-700 text-emerald-500 focus:ring-emerald-500"
+                      className="mt-1 w-4 h-4 rounded border-line2 text-brand focus:ring-brand"
                     />
-                    <span className="text-xs text-slate-600 dark:text-slate-400">
+                    <span className="text-xs text-muted">
                       I agree to the Terms of Service and Privacy Policy.
                     </span>
                   </label>
@@ -330,7 +325,7 @@ export default function TrialPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 px-4 rounded-xl font-bold text-sm text-slate-950 bg-emerald-400 hover:bg-emerald-300 active:bg-emerald-500 transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 disabled:opacity-60 cursor-pointer"
+                  className="w-full py-3.5 px-4 rounded-xl font-bold text-sm text-ink bg-accent hover:bg-accent-hi active:bg-brand transition flex items-center justify-center gap-2 shadow-lg shadow-brand/20 disabled:opacity-60 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
@@ -344,20 +339,20 @@ export default function TrialPage() {
               </form>
             ) : (
               <div className="py-6 text-center space-y-4">
-                <div className="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                <div className="w-14 h-14 mx-auto rounded-full bg-brand/20 border border-brand/40 flex items-center justify-center text-brand dark:text-brand">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="text-xl font-bold text-fg">
                   {result?.status === "sent" ? "Trial request sent" : "Trial request not sent yet"}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
+                <p className="text-sm text-muted max-w-md mx-auto">
                   {result?.status === "sent"
-                    ? <>We received the request for <strong className="text-slate-900 dark:text-white">{formData.clinicName}</strong>. No workspace exists until the VetOS team contacts you.</>
-                    : <>Your details for <strong className="text-slate-900 dark:text-white">{formData.clinicName}</strong> are valid, but online trial signup is not connected yet, so nothing has been submitted.</>}
+                    ? <>We received the request for <strong className="text-fg">{formData.clinicName}</strong>. No workspace exists until the VetOS team contacts you.</>
+                    : <>Your details for <strong className="text-fg">{formData.clinicName}</strong> are valid, but online trial signup is not connected yet, so nothing has been submitted.</>}
                 </p>
 
-                <div className="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-left text-xs text-slate-600 dark:text-slate-400 space-y-2">
-                  <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-semibold">
+                <div className="p-4 bg-alt border border-line rounded-xl text-left text-xs text-muted space-y-2">
+                  <div className="flex items-center gap-2 text-brand dark:text-brand font-semibold">
                     <ShieldCheck className="w-4 h-4 shrink-0" />
                     <span>{result?.status === "sent" ? "What happens next" : "Integration pending"}</span>
                   </div>
@@ -366,7 +361,7 @@ export default function TrialPage() {
                       ? "A VetOS team member will get in touch using the details below."
                       : <>Please email your request to <a className="underline" href={mailtoFallback(`VetOS trial request: ${formData.clinicName}`, { Clinic: formData.clinicName, Name: formData.ownerName, Email: formData.email, Phone: formData.phone, City: formData.city })}>{site.supportEmail}</a> and we will reply.</>}
                   </p>
-                  <div className="text-[11px] text-slate-500 pt-1 border-t border-slate-200 dark:border-slate-800">
+                  <div className="text-[11px] text-faint pt-1 border-t border-line">
                     Contact: {formData.ownerName} • {formData.email} • {formData.phone}
                   </div>
                 </div>
@@ -374,7 +369,7 @@ export default function TrialPage() {
                 <div className="pt-2">
                   <Link
                     href="/"
-                    className="inline-block px-6 py-2.5 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white transition"
+                    className="inline-block px-6 py-2.5 rounded-lg text-sm font-medium bg-alt hover:bg-line dark:hover:bg-line2 text-fg transition"
                   >
                     Return to Homepage
                   </Link>

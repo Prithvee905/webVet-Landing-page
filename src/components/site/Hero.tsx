@@ -33,10 +33,10 @@ function Rotator() {
 export default function Hero() {
   const { openBooking } = useBooking();
   return (
-    <section className="relative overflow-hidden pb-10 pt-24 sm:pb-28 sm:pt-44">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(16,185,129,0.18),transparent)]" />
-      <div aria-hidden className="float-slow pointer-events-none absolute -left-24 top-40 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl" />
-      <div aria-hidden className="float-slow pointer-events-none absolute -right-24 top-80 h-80 w-80 rounded-full bg-teal-400/15 blur-3xl [animation-delay:-4s]" />
+    <section className="relative overflow-hidden pb-10 pt-24 sm:pb-16 sm:pt-36">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(43,75,255,0.16),transparent)]" />
+      <div aria-hidden className="float-slow pointer-events-none absolute -left-24 top-40 h-72 w-72 rounded-full bg-brand/15 blur-3xl" />
+      <div aria-hidden className="float-slow pointer-events-none absolute -right-24 top-80 h-80 w-80 rounded-full bg-accent/10 blur-3xl [animation-delay:-4s]" />
 
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
         <p className="fade-in mb-5 text-sm font-medium uppercase tracking-widest text-brand">Veterinary clinic &amp; hospital software · India</p>
@@ -49,7 +49,7 @@ export default function Hero() {
         </p>
         <p className="mt-5 hidden font-medium text-brand sm:block">Your clinic. Your workflow. Your software.</p>
         <div className="mt-6 flex flex-col sm:mt-9 items-center justify-center gap-3 sm:flex-row">
-          <button type="button" onClick={() => openBooking("clinic")} className="group inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-300">
+          <button type="button" onClick={() => openBooking("clinic")} className="group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-hi">
             Book a Demo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
           </button>
           <a href="#build" className="rounded-xl border border-line2 bg-page/60 px-6 py-3 max-sm:hidden text-sm font-semibold text-fg transition-colors hover:bg-hover">
@@ -61,14 +61,14 @@ export default function Hero() {
             <dt className="text-xs uppercase tracking-widest text-muted">Basic plan</dt>
             <dd className="mt-1 text-fg">From <span className="text-xl font-semibold sm:text-2xl">₹4,999</span>/year · 24/7 support</dd>
           </div>
-          <div className="lift rounded-xl border border-emerald-400/30 bg-surface/90 p-3 text-sm sm:p-4 sm:text-base">
+          <div className="lift rounded-xl border border-brand/30 bg-surface/90 p-3 text-sm sm:p-4 sm:text-base">
             <dt className="text-xs uppercase tracking-widest text-brand">Enterprise</dt>
             <dd className="mt-1 text-fg">From <span className="text-xl font-semibold sm:text-2xl">₹34,999</span> · customized · 24/7 support</dd>
           </div>
         </dl>
       </div>
 
-      <Reveal className="relative mx-auto mt-16 hidden max-w-5xl px-4 sm:px-6 md:block">
+      <Reveal className="relative mx-auto mt-12 hidden max-w-5xl px-4 sm:px-6 md:block">
         <div id="preview" className="scroll-mt-20">
           <p className="mb-3 text-center text-sm text-muted">Try it: register a pet, write notes, prescribe, and print a branded invoice.</p>
           <ProductPreview />

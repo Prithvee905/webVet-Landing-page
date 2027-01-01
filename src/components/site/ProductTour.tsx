@@ -17,7 +17,7 @@ const tabs: { id: TabId; label: string; Icon: typeof Receipt; points: string[] }
 ];
 
 const box = "rounded-xl border border-line bg-page p-4";
-const inp = "rounded-md border border-line bg-surface px-2.5 py-2 text-sm text-fg placeholder-slate-500 focus:border-emerald-400 focus:outline-none";
+const inp = "rounded-md border border-line bg-surface px-2.5 py-2 text-sm text-fg placeholder-[var(--faint)] focus:border-brand focus:outline-none";
 
 export default function ProductTour() {
   const [active, setActive] = useState<TabId>("reception");
@@ -58,7 +58,7 @@ export default function ProductTour() {
           <h3 className="text-xl font-semibold text-fg">{current.label}</h3>
           <ul className="mt-4 space-y-3 text-sm text-soft max-sm:hidden">
             {current.points.map((p) => (
-              <li key={p} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden />{p}</li>
+              <li key={p} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />{p}</li>
             ))}
           </ul>
           <p className="mt-1 text-xs text-faint sm:mt-6">Simulated interface with fictional data.</p>
@@ -94,7 +94,7 @@ function Reception() {
           <li key={p.name} className="flex items-center justify-between py-2.5 text-sm">
             <span><span className="font-medium text-fg">{p.name}</span> <span className="text-muted">{p.detail}</span></span>
             <button type="button" aria-pressed={p.in} onClick={() => setList(list.map((x) => x.name === p.name ? { ...x, in: !x.in } : x))}
-              className={`rounded-md px-3 py-1 text-xs font-medium ${p.in ? "bg-emerald-400/15 text-brand" : "border border-line2 text-fg hover:bg-hover"}`}>
+              className={`rounded-md px-3 py-1 text-xs font-medium ${p.in ? "bg-brand/15 text-brand" : "border border-line2 text-fg hover:bg-hover"}`}>
               {p.in ? "Checked in" : "Check in"}
             </button>
           </li>
@@ -121,7 +121,7 @@ function Doctor() {
       </div>
       <div className="mt-4 flex items-center justify-between">
         <span className="text-xs text-muted" aria-live="polite">{done ? "Consultation completed. Passed to billing." : "In consultation"}</span>
-        <button type="button" disabled={!note.trim()} onClick={() => setDone(true)} className="rounded-md bg-emerald-400 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-emerald-300 disabled:opacity-40">Complete consultation</button>
+        <button type="button" disabled={!note.trim()} onClick={() => setDone(true)} className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-ink hover:bg-accent-hi disabled:opacity-40">Complete consultation</button>
       </div>
     </div>
   );
@@ -160,7 +160,7 @@ function Billing() {
         <fieldset className="text-xs text-muted"><legend>Print format</legend>
           <div className="mt-1 flex gap-1">
             {(["Full page", "Receipt"] as const).map((f) => (
-              <button key={f} type="button" aria-pressed={fmt === f} onClick={() => setFmt(f)} className={`flex-1 rounded-md border px-2 py-2 text-sm ${fmt === f ? "border-emerald-400 bg-emerald-400/10 text-fg" : "border-line text-soft"}`}>{f}</button>
+              <button key={f} type="button" aria-pressed={fmt === f} onClick={() => setFmt(f)} className={`flex-1 rounded-md border px-2 py-2 text-sm ${fmt === f ? "border-brand bg-brand/10 text-fg" : "border-line text-soft"}`}>{f}</button>
             ))}
           </div>
         </fieldset>
@@ -184,7 +184,7 @@ function Pharmacy() {
   return (
     <div className={box}>
       <label className="mb-3 flex items-center gap-2 text-xs text-soft">
-        <input type="checkbox" checked={lowOnly} onChange={(e) => setLowOnly(e.target.checked)} className="accent-emerald-400" /> Show low stock only (10 or fewer)
+        <input type="checkbox" checked={lowOnly} onChange={(e) => setLowOnly(e.target.checked)} className="accent-[var(--brand)]" /> Show low stock only (10 or fewer)
       </label>
       <table className="w-full text-left text-sm">
         <thead className="text-xs text-faint"><tr><th className="pb-2 font-medium">Item</th><th className="pb-2 font-medium">Batch / expiry</th><th className="pb-2 text-right font-medium">Qty</th><th className="pb-2"><span className="sr-only">Action</span></th></tr></thead>
@@ -227,7 +227,7 @@ function Owner() {
         <div><p className="text-xs text-muted">Collected</p><p className="text-2xl font-semibold tabular-nums text-fg">{inr(d.collected)}</p></div>
       </div>
       <div className="mt-5 flex h-24 items-end gap-2" role="img" aria-label={`Visits trend for ${r}`}>
-        {d.bars.map((b, i) => <div key={i} className="flex-1 rounded-t bg-emerald-400/70 transition-all duration-300" style={{ height: `${(b / max) * 100}%` }} />)}
+        {d.bars.map((b, i) => <div key={i} className="flex-1 rounded-t bg-brand/70 transition-all duration-300" style={{ height: `${(b / max) * 100}%` }} />)}
       </div>
     </div>
   );
@@ -262,10 +262,10 @@ function Messaging() {
       </div>
       <label htmlFor="wa-text" className="mt-3 block text-xs text-muted">Message (use {"{owner}"} and {"{pet}"})</label>
       <textarea id="wa-text" rows={3} className={`${inp} mt-1 w-full`} value={text} onChange={(e) => { setText(e.target.value); setQueued(false); }} />
-      <div className="mt-3 rounded-xl bg-emerald-500/10 p-3 text-sm text-fg" aria-live="polite"><span className="mb-1 block text-[10px] uppercase tracking-wider text-faint">Preview</span>{preview}</div>
+      <div className="mt-3 rounded-xl bg-brand/10 p-3 text-sm text-fg" aria-live="polite"><span className="mb-1 block text-[10px] uppercase tracking-wider text-faint">Preview</span>{preview}</div>
       <div className="mt-3 flex items-center justify-between gap-3">
         <span className="text-xs text-muted" aria-live="polite">{queued ? "Simulated only: nothing is sent from this website." : `${audiences[aud]} owners in this group (sample)`}</span>
-        <button type="button" onClick={() => setQueued(true)} className="rounded-md bg-emerald-400 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-emerald-300">Schedule (preview)</button>
+        <button type="button" onClick={() => setQueued(true)} className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-ink hover:bg-accent-hi">Schedule (preview)</button>
       </div>
     </div>
   );

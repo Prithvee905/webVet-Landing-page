@@ -29,7 +29,7 @@ const steps: { id: Step; label: string; Icon: typeof FileText }[] = [
   { id: "pdf", label: "PDF", Icon: FileText },
 ];
 
-const input = "w-full rounded-md border border-line bg-page px-2.5 py-2 text-sm text-fg placeholder-slate-500 focus:border-emerald-400 focus:outline-none";
+const input = "w-full rounded-md border border-line bg-page px-2.5 py-2 text-sm text-fg placeholder-[var(--faint)] focus:border-brand focus:outline-none";
 
 export default function ProductPreview() {
   const [patients, setPatients] = useState(seed);
@@ -65,7 +65,7 @@ export default function ProductPreview() {
     <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/40">
       <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
         <div className="flex items-center gap-2 text-xs text-soft">
-          <span className="flex h-5 w-5 items-center justify-center rounded bg-emerald-500 text-[10px] font-bold text-slate-950" aria-hidden>G</span>
+          <span className="flex h-5 w-5 items-center justify-center rounded bg-brand text-[10px] font-bold text-ink" aria-hidden>G</span>
           {CLINIC}
         </div>
         <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-medium text-warn">
@@ -86,7 +86,7 @@ export default function ProductPreview() {
                   type="button"
                   aria-pressed={p.id === patient.id}
                   onClick={() => { setSelected(p.id); if (step === "register") setStep("consult"); }}
-                  className={`w-36 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors md:w-full ${p.id === patient.id ? "border-emerald-400/60 bg-emerald-400/10" : "border-line hover:bg-hover"}`}
+                  className={`w-36 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors md:w-full ${p.id === patient.id ? "border-brand/60 bg-brand/10" : "border-line hover:bg-hover"}`}
                 >
                   <span className="flex justify-between font-medium text-fg">{p.name}<span className="text-muted">#{p.token}</span></span>
                   <span className="block truncate text-muted">{p.species} · {p.owner}</span>
@@ -126,7 +126,7 @@ export default function ProductPreview() {
                 </label>
                 <label className="text-xs text-soft">Owner<input className={`${input} mt-1`} value={form.owner} onChange={(e) => setForm({ ...form, owner: e.target.value })} required /></label>
                 <label className="text-xs text-soft">Complaint<input className={`${input} mt-1`} value={form.complaint} onChange={(e) => setForm({ ...form, complaint: e.target.value })} /></label>
-                <button className="rounded-md bg-emerald-400 px-3 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-300 sm:col-span-2">Add to queue</button>
+                <button className="rounded-md bg-accent px-3 py-2 text-sm font-semibold text-ink hover:bg-accent-hi sm:col-span-2">Add to queue</button>
               </form>
             )}
 
@@ -176,9 +176,9 @@ export default function ProductPreview() {
             {step === "pdf" && (
               <div>
                 <div className="mx-auto max-w-sm rounded bg-white p-4 text-[11px] text-slate-800 shadow-lg">
-                  <div className="mb-2 flex items-center gap-2 border-b-2 border-emerald-500 pb-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded bg-emerald-500 font-bold text-[#fff]" aria-hidden>G</span>
-                    <div><p className="font-bold">{CLINIC}</p><p className="text-[9px] text-faint">Invoice & prescription · sample</p></div>
+                  <div className="mb-2 flex items-center gap-2 border-b-2 border-brand pb-2">
+                    <span className="flex h-7 w-7 items-center justify-center rounded bg-brand font-bold text-[#fff]" aria-hidden>G</span>
+                    <div><p className="font-bold">{CLINIC}</p><p className="text-[9px] text-slate-500">Invoice & prescription · sample</p></div>
                   </div>
                   <p className="mb-1">Patient: <b>{patient.name}</b> ({patient.species}) · Owner: {patient.owner}</p>
                   <p className="mb-1 text-slate-600">Assessment: {note.a || "—"}</p>

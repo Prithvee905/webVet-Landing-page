@@ -145,7 +145,7 @@ export default function DocsPage() {
               <ul className="space-y-1 border-l border-line">
                 {docs.map((d) => (
                   <li key={d.id}>
-                    <a href={`#${d.id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted transition-colors hover:border-emerald-400 hover:text-fg">
+                    <a href={`#${d.id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted transition-colors hover:border-brand hover:text-fg">
                       {d.title}
                     </a>
                   </li>
@@ -161,7 +161,7 @@ export default function DocsPage() {
                   <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted">
                     {d.items.map((i) => (
                       <li key={i} className="flex gap-3">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
                         <span>{i}</span>
                       </li>
                     ))}

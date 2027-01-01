@@ -14,12 +14,34 @@ export const navLinks = [
   { label: "FAQ", href: "/#faq" },
 ];
 
+function ScrollProgress() {
+  const [pct, setPct] = useState(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setPct(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+  }, []);
+  return (
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]" aria-hidden>
+      <div className="h-full bg-accent" style={{ width: `${pct}%` }} />
+    </div>
+  );
+}
+
 export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/vetos-mark.png" alt="" width={34} height={32} className="h-8 w-auto" />
-      <span className="text-lg font-semibold tracking-tight text-fg">Vet<span className="text-brand">OS</span></span>
+      <img src="/vetos-mark.png" alt="" width={476} height={262} className="h-7 w-auto" />
+      <span className="flex items-center text-lg font-extrabold tracking-tight">
+        <span className="text-brand">VET</span>
+        <span className="ml-1 rounded-[4px] bg-ink px-1.5 py-0.5 text-accent dark:bg-surface">OS</span>
+      </span>
     </span>
   );
 }
@@ -45,9 +67,10 @@ export default function Header() {
   }, [open]);
 
   return (
+    <><ScrollProgress />
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors ${scrolled || open ? "border-b border-line bg-page/90 backdrop-blur" : "bg-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="VetOS home" className="rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"><Logo /></Link>
+        <Link href="/" aria-label="VetOS home" className="rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"><Logo /></Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
           {navLinks.map((l) => (
@@ -59,7 +82,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => openBooking("clinic")}
-            className="rounded-lg bg-emerald-400 px-3.5 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-300"
+            className="rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-accent-hi"
           >
             Book a Demo
           </button>
@@ -95,6 +118,6 @@ export default function Header() {
           </ul>
         </nav>
       )}
-    </header>
+    </header></>
   );
 }

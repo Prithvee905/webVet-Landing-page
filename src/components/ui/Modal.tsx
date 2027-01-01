@@ -63,7 +63,7 @@ export default function Modal({ open, onClose, titleId, children }: ModalProps) 
           type="button"
           onClick={onClose}
           aria-label="Close dialog"
-          className="absolute right-4 top-4 rounded-lg p-2 text-muted hover:bg-hover hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
+          className="absolute right-4 top-4 rounded-lg p-2 text-muted hover:bg-hover hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
         >
           <X className="h-5 w-5" aria-hidden />
         </button>

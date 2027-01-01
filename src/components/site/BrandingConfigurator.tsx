@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Section from "./Section";
 import { useBooking } from "./Booking";
 
-const swatches = ["#10B981", "#2563EB", "#9333EA", "#E11D48", "#EA580C"];
-const field = "w-full rounded-md border border-line bg-page px-3 py-2 text-sm text-fg focus:border-emerald-400 focus:outline-none";
+const swatches = ["#2B4BFF", "#0E9F6E", "#9333EA", "#E11D48", "#EA580C"];
+const field = "w-full rounded-md border border-line bg-page px-3 py-2 text-sm text-fg focus:border-brand focus:outline-none";
 
 interface Brand { name: string; initials: string; color: string; invoiceHeader: string; rxHeader: string; footer: string; logo?: string }
 
@@ -26,7 +26,7 @@ function Doc({ brand, kind, generic }: { brand: Brand; kind: "Invoice" | "Prescr
         )}
         <div className="min-w-0">
           <p className="truncate font-bold">{name}</p>
-          <p className="truncate text-[10px] text-faint">{header}</p>
+          <p className="truncate text-[10px] text-slate-500">{header}</p>
         </div>
       </div>
       <div className="space-y-1.5 py-3">
@@ -44,7 +44,7 @@ function Doc({ brand, kind, generic }: { brand: Brand; kind: "Invoice" | "Prescr
           </>
         )}
       </div>
-      <p className="border-t pt-2 text-center text-[10px] text-faint">{footer}</p>
+      <p className="border-t pt-2 text-center text-[10px] text-slate-500">{footer}</p>
     </div>
   );
 }
@@ -90,7 +90,7 @@ export default function BrandingConfigurator() {
           <div>
             <label htmlFor="br-logo" className="mb-1 block text-xs text-muted">Your logo (optional)</label>
             <input id="br-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={onLogo}
-              className="block w-full text-xs text-muted file:mr-3 file:rounded-md file:border-0 file:bg-emerald-400 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-slate-950 hover:file:bg-emerald-300" />
+              className="block w-full text-xs text-muted file:mr-3 file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-2 file:text-xs file:font-semibold file:text-ink hover:file:bg-accent-hi" />
             {b.logo && <button type="button" onClick={() => setLogo(undefined)} className="mt-2 text-xs text-brand underline">Remove logo</button>}
             <p className={`mt-1 text-[11px] ${logoError ? "text-danger" : "text-faint"}`} role={logoError ? "alert" : undefined}>{logoError || "Stays in your browser. It is not uploaded."}</p>
           </div>
@@ -122,7 +122,7 @@ export default function BrandingConfigurator() {
           <p className="mt-3 rounded-lg border border-line bg-surface p-3 text-xs sm:mt-5 sm:p-4 sm:text-sm leading-relaxed text-muted">
             This is an illustration. Final branding capabilities depend on the package you purchase and how it is implemented. We do not claim that every third-party component, such as WhatsApp messages, login screens or URLs, can be white-labelled; we will confirm what is supported for your setup.
           </p>
-          <button type="button" onClick={() => openBooking("hospital")} className="mt-4 rounded-xl bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-300">Discuss your branding</button>
+          <button type="button" onClick={() => openBooking("hospital")} className="mt-4 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-ink hover:bg-accent-hi">Discuss your branding</button>
         </div>
       </div>
     </Section>
