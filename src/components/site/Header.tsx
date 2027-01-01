@@ -22,7 +22,7 @@ export function Logo() {
       alt="VetOS"
       width={1175}
       height={298}
-      className="h-8 w-auto rounded-md dark:bg-[#F7F9FF] dark:px-1.5 dark:py-1 sm:h-9"
+      className="h-6 w-auto rounded dark:bg-[#F7F9FF] dark:px-1 dark:py-0.5 sm:h-9 sm:rounded-md sm:dark:px-1.5 sm:dark:py-1"
     />
   );
 }
@@ -49,7 +49,7 @@ export default function Header() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors ${scrolled || open ? "border-b border-line bg-page/90 backdrop-blur" : "bg-transparent"}`}>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6 lg:px-8">
         <Link href="/" aria-label="VetOS home" className="rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"><Logo /></Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
@@ -58,11 +58,11 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => openBooking("clinic")}
-            className="rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-accent-hi"
+            className="whitespace-nowrap rounded-lg bg-accent px-2.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-accent-hi sm:px-3.5 sm:py-2 sm:text-sm"
           >
             Book a Demo
           </button>
@@ -70,13 +70,13 @@ export default function Header() {
             type="button"
             onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
             aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} theme`}
-            className="rounded-lg border border-line2 p-2 text-fg hover:bg-hover"
+            className="rounded-lg border border-line2 p-1.5 text-fg hover:bg-hover sm:p-2"
           >
             {resolvedTheme === "dark" ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
           </button>
           <button
             type="button"
-            className="rounded-lg p-2 text-fg hover:bg-hover lg:hidden"
+            className="rounded-lg p-1.5 text-fg hover:bg-hover sm:p-2 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
