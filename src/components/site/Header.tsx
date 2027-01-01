@@ -54,7 +54,7 @@ export default function Header() {
 
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm text-soft transition-colors hover:text-fg">{l.label}</a>
+            <Link key={l.href} href={l.href} className="text-sm text-soft transition-colors hover:text-fg">{l.label}</Link>
           ))}
         </nav>
 
@@ -92,7 +92,7 @@ export default function Header() {
           <ul>
             {navLinks.map((l) => (
               <li key={l.href} className={"desktopOnly" in l ? "max-sm:hidden" : ""}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3 text-base text-fg hover:bg-hover">{l.label}</a>
+                <Link href={l.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3 text-base text-fg hover:bg-hover">{l.label}</Link>
               </li>
             ))}
           </ul>
